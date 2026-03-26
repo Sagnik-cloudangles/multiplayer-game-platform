@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: game-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: game
+      POSTGRES_PASSWORD: game
+      POSTGRES_DB: game
+    volumes:
+      - game_postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: game-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - game_redis_data:/data
+
+volumes:
+  game_postgres_data:
+  game_redis_data:
+

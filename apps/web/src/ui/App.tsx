@@ -1,0 +1,63 @@
+import React from "react";
+import { Link, Route, Routes } from "react-router-dom";
+import { HomePage } from "./pages/HomePage";
+import { LobbyPage } from "./pages/LobbyPage";
+import { LeaderboardPage } from "./pages/LeaderboardPage";
+import { AuthPage } from "./pages/AuthPage";
+import { ProtectedRoute } from "./ProtectedRoute";
+import { useAuth } from "./auth";
+
+export function App() {
+  const auth = useAuth();
+
+  return (
+    <div className="container">
+      <header className="row" style={{ justifyContent: "space-between", marginBottom: 16 }}>
+        <div className="row">
+          <strong>Game Platform</strong>
+          <span className="muted" style={{ marginLeft: 12 }}>
+            (multiplayer migration)
+          </span>
+        </div>
+        <nav className="row">
+          <Link to="/">Home</Link>
+          <Link to="/leaderboard">Leaderboard</Link>
+          <Link to="/auth">Account</Link>
+          {auth.isAuthenticated ? (
+            <button className="ghost" onClick={auth.logout} style={{ padding: "6px 10px" }}>
+              Logout
+            </button>
+          ) : null}
+        </nav>
+      </header>
+
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <HomePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/lobby/:lobbyId"
+          element={
+            <ProtectedRoute>
+              <LobbyPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/leaderboard"
+          element={
+            <ProtectedRoute>
+              <LeaderboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/auth" element={<AuthPage />} />
+      </Routes>
+    </div>
+  );
+}

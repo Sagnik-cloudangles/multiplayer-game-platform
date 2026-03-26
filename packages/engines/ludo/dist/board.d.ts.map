@@ -1,0 +1,1 @@
+{"version":3,"file":"board.d.ts","sourceRoot":"","sources":["../src/board.ts"],"names":[],"mappings":"AAGA,MAAM,MAAM,KAAK,GAAG;IAAE,CAAC,EAAE,MAAM,CAAC;IAAC,CAAC,EAAE,MAAM,CAAA;CAAE,CAAC;AAE7C,wBAAgB,WAAW;;;;;;;;;;;;;;;sBAiBA,KAAK;yBAKF,MAAM,KAAG,KAAK;wBAIf,MAAM,QAAQ,MAAM,KAAG,KAAK;yBAI3B,MAAM,cAAc,MAAM,KAAG,KAAK;wBAInC,MAAM,aAAa,MAAM,KAAG,KAAK;EAK7D"}

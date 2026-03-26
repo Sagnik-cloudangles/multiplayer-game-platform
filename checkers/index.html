@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Checkers — Indian Classic</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;700&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hdr">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true"></div>
+        <div>
+          <div class="brand__title">Checkers</div>
+          <div class="brand__sub">Indian classic · hot-seat · mandatory captures</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Games">
+        <a class="nav__link" href="../hub/">Hub</a>
+        <a class="nav__link" href="../">Poker</a>
+        <a class="nav__link" href="../ludo/">Ludo</a>
+        <a class="nav__link" href="../snake-ladders/">Snake &amp; Ladders</a>
+        <a class="nav__link" href="../tetris/">Tetris</a>
+        <a class="nav__link" href="../chess/">Chess</a>
+        <a class="nav__link nav__link--active" href="./">Checkers</a>
+      </nav>
+    </header>
+
+    <main class="app" role="main">
+      <section class="board" aria-label="Checkers board">
+        <canvas id="board" width="900" height="900" aria-label="Checkers board canvas"></canvas>
+        <div class="board__hint" id="hint" role="status" aria-live="polite"></div>
+        <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <aside class="side" aria-label="Controls">
+        <section class="panel" aria-label="Game">
+          <div class="panel__title">Game</div>
+          <div class="stats">
+            <div class="stat"><span class="k">Turn</span><span class="v" id="turn">—</span></div>
+            <div class="stat"><span class="k">State</span><span class="v" id="state">—</span></div>
+          </div>
+          <div class="btns">
+            <button id="btnNew" class="btn btn--primary" type="button">New game</button>
+            <button id="btnUndo" class="btn btn--ghost" type="button">Undo</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Rules">
+          <div class="panel__title">Rules (quick)</div>
+          <ul class="list">
+            <li><b>Captures are mandatory</b> when available.</li>
+            <li>Multiple jumps must be continued with the same piece.</li>
+            <li>Reach the last rank to become a <b>king</b> (moves both directions).</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

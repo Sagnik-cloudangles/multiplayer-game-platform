@@ -1,0 +1,26 @@
+{
+  "name": "game-platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "packages/*/*"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build:engines": "npm -w @game/engine-chess run build && npm -w @game/engine-checkers run build && npm -w @game/engine-ludo run build && npm -w @game/engine-snake run build && npm -w @game/engine-tetris run build && npm -w @game/engine-poker run build",
+    "dev:web": "npm -w apps/web run dev",
+    "dev:server": "npm -w apps/server run dev",
+    "dev": "npm run dev:server & npm run dev:web",
+    "build": "npm -w apps/server run build && npm -w apps/web run build",
+    "test": "npm -ws run test",
+    "lint": "npm -ws run lint",
+    "typecheck": "npm -ws run typecheck",
+    "format": "npm -ws run format"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

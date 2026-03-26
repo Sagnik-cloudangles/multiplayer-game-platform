@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Snake & Ladders — Indian Classic</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;700&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hdr">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true"></div>
+        <div>
+          <div class="brand__title">Snake &amp; Ladders</div>
+          <div class="brand__sub">Indian classic · 2–4 players (hot-seat)</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Games">
+        <a class="nav__link" href="../hub/">Hub</a>
+        <a class="nav__link" href="../">Poker</a>
+        <a class="nav__link" href="../ludo/">Ludo</a>
+        <a class="nav__link nav__link--active" href="./">Snake &amp; Ladders</a>
+      </nav>
+    </header>
+
+    <main class="app" role="main">
+      <section class="board" aria-label="Board">
+        <canvas id="board" width="900" height="900" aria-label="Snake and ladders board canvas"></canvas>
+        <div class="board__hint" id="hint" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="side" aria-label="Controls">
+        <section class="panel" aria-label="Setup">
+          <div class="panel__title">Setup</div>
+          <div class="row">
+            <label class="label" for="playerCount">Players</label>
+            <select id="playerCount" class="select">
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+            </select>
+          </div>
+          <button id="btnNew" class="btn btn--primary" type="button">New game</button>
+        </section>
+
+        <section class="panel" aria-label="Turn">
+          <div class="panel__title">Turn</div>
+          <div class="turn">
+            <div class="turn__who">
+              <span class="dot" id="turnDot" aria-hidden="true"></span>
+              <span id="turnText">—</span>
+            </div>
+            <div class="dice">
+              <button id="btnRoll" class="btn btn--secondary" type="button">Roll dice</button>
+              <div class="dice__face die" id="diceFace" aria-label="Dice result" data-value="0">
+                <span class="pip"></span>
+                <span class="pip"></span>
+                <span class="pip"></span>
+                <span class="pip"></span>
+                <span class="pip"></span>
+                <span class="pip"></span>
+                <span class="pip"></span>
+                <span class="pip"></span>
+                <span class="pip"></span>
+              </div>
+            </div>
+            <div class="turn__hint">Exact roll to reach 100.</div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Rules">
+          <div class="panel__title">Rules (quick)</div>
+          <ul class="list">
+            <li>Roll and move forward.</li>
+            <li>Land on a ladder bottom to climb up.</li>
+            <li>Land on a snake head to slide down.</li>
+            <li>Win by landing exactly on 100.</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

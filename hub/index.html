@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Game Hub — Poker · Ludo · Snake & Ladders</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&family=Noto+Serif+Devanagari:wght@500;700&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <header class="hdr">
+      <div class="hdr__inner">
+        <div class="hdr__title">Game Hub</div>
+        <div class="hdr__sub">Choose a table — Japanese classical poker, or Indian board classics.</div>
+      </div>
+    </header>
+
+    <main class="wrap" role="main">
+      <section class="grid" aria-label="Games">
+        <a class="card" href="../">
+          <div class="card__kicker">Edo / Meiji</div>
+          <div class="card__title">Kiku Hold’em</div>
+          <div class="card__desc">Heads-up Texas Hold’em, modern polish with washi + indigo + gold.</div>
+        </a>
+
+        <a class="card card--india" href="../ludo/">
+          <div class="card__kicker">Bharatiya Classic</div>
+          <div class="card__title">Ludo</div>
+          <div class="card__desc">2–4 players (hot-seat). Roll dice, capture tokens, race to home.</div>
+        </a>
+
+        <a class="card card--india" href="../snake-ladders/">
+          <div class="card__kicker">Bharatiya Classic</div>
+          <div class="card__title">Snake &amp; Ladders</div>
+          <div class="card__desc">2–4 players (hot-seat). Ladders lift you, snakes pull you down.</div>
+        </a>
+
+        <a class="card card--india" href="../tetris/">
+          <div class="card__kicker">Bharatiya Arcade</div>
+          <div class="card__title">Tetris</div>
+          <div class="card__desc">Keyboard-only classic. Clear lines, build score, rise in speed.</div>
+        </a>
+
+        <a class="card card--india" href="../chess/">
+          <div class="card__kicker">Bharatiya Classic</div>
+          <div class="card__title">Chess</div>
+          <div class="card__desc">Hot-seat, full rules: castling, en passant, promotion.</div>
+        </a>
+
+        <a class="card card--india" href="../checkers/">
+          <div class="card__kicker">Bharatiya Classic</div>
+          <div class="card__title">Checkers</div>
+          <div class="card__desc">Hot-seat, mandatory captures and kinging.</div>
+        </a>
+
+
+      </section>
+
+      <section class="note" aria-label="Local server note">
+        <div class="note__title">Local server</div>
+        <div class="note__body">
+          If you opened this via <code>file://</code>, some browsers block ES Modules. Use the local server
+          described in <a href="../README.md">README</a>.
+        </div>
+      </section>
+    </main>
+
+    <footer class="ftr">All games run locally. No analytics. No network calls.</footer>
+  </body>
+</html>

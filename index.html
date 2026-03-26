@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Kiku Hold’em — Edo/Meiji Poker</title>
+
+    <!-- Typography: refined serif with JP support; falls back gracefully offline -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to table</a>
+
+    <header class="app-header" role="banner">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true"></div>
+        <div class="brand__text">
+          <div class="brand__title">Kiku Hold’em</div>
+          <div class="brand__subtitle">Edo/Meiji-inspired Texas Hold’em</div>
+        </div>
+      </div>
+
+      <nav class="topnav" aria-label="Games">
+        <a class="topnav__link" href="./hub/">Hub</a>
+        <a class="topnav__link" href="./">Poker</a>
+        <a class="topnav__link" href="./ludo/">Ludo</a>
+        <a class="topnav__link" href="./snake-ladders/">Snake &amp; Ladders</a>
+        <a class="topnav__link" href="./tetris/">Tetris</a>
+        <a class="topnav__link" href="./chess/">Chess</a>
+        <a class="topnav__link" href="./checkers/">Checkers</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btnSound" class="btn btn--ghost" type="button" aria-pressed="false">
+          <span class="btn__icon" aria-hidden="true"></span>
+          <span class="btn__label">Sound</span>
+        </button>
+
+        <button id="btnNewHand" class="btn btn--primary" type="button">
+          New hand
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="app" role="main">
+      <section class="table" aria-label="Poker table">
+        <div class="table__surface" aria-hidden="true"></div>
+        <div id="fxLayer" class="fx" aria-hidden="true"></div>
+
+        <div class="table__center">
+          <div class="community" aria-label="Community cards">
+            <div class="cards" id="communityCards"></div>
+            <div class="pot" aria-label="Pot">
+              <div class="pot__label">Pot</div>
+              <div class="pot__value" id="potValue">0</div>
+            </div>
+          </div>
+
+          <div class="rail">
+            <div class="status" id="statusText" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="seats" aria-label="Players">
+          <article class="seat seat--top" aria-label="Opponent">
+            <div class="seat__panel">
+              <div class="seat__name">
+                <span class="seat__badge" aria-hidden="true">AI</span>
+                <span id="p1Name">Kōji</span>
+              </div>
+              <div class="seat__stack">
+                <span class="label">Stack</span>
+                <span class="value" id="p1Stack">—</span>
+              </div>
+              <div class="seat__bet">
+                <span class="label">Bet</span>
+                <span class="value" id="p1Bet">—</span>
+              </div>
+            </div>
+
+            <div class="seat__cards cards" id="p1Cards" aria-label="Opponent cards"></div>
+          </article>
+
+          <article class="seat seat--bottom" aria-label="You">
+            <div class="seat__cards cards" id="p0Cards" aria-label="Your cards"></div>
+
+            <div class="seat__panel">
+              <div class="seat__name">
+                <span class="seat__badge seat__badge--player" aria-hidden="true">YOU</span>
+                <span id="p0Name">You</span>
+              </div>
+              <div class="seat__stack">
+                <span class="label">Stack</span>
+                <span class="value" id="p0Stack">—</span>
+              </div>
+              <div class="seat__bet">
+                <span class="label">Bet</span>
+                <span class="value" id="p0Bet">—</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <section class="controls" aria-label="Actions">
+          <div class="controls__row">
+            <button id="btnFold" class="btn btn--danger" type="button">Fold</button>
+            <button id="btnCheckCall" class="btn btn--secondary" type="button">Check</button>
+            <button id="btnBetRaise" class="btn btn--primary" type="button">Bet</button>
+          </div>
+
+          <div class="controls__row controls__row--bet">
+            <div class="bet">
+              <label class="bet__label" for="betAmount">Bet size</label>
+              <input id="betAmount" class="bet__range" type="range" min="0" max="100" value="0" step="1" />
+              <div class="bet__meta">
+                <div class="bet__value">¥ <span id="betAmountValue">0</span></div>
+                <div class="bet__hint" id="betHint">—</div>
+              </div>
+            </div>
+
+            <div class="presets" aria-label="Bet presets">
+              <button class="btn btn--ghost" type="button" data-preset="0.5">½ pot</button>
+              <button class="btn btn--ghost" type="button" data-preset="0.75">¾ pot</button>
+              <button class="btn btn--ghost" type="button" data-preset="1">Pot</button>
+              <button class="btn btn--ghost" type="button" data-preset="allin">All-in</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="side" aria-label="Game info">
+        <section class="panel" aria-label="Rules">
+          <h2 class="panel__title">Texas Hold’em</h2>
+          <ul class="panel__list">
+            <li>Blinds: <span id="blindText">—</span></li>
+            <li>Streets: preflop, flop, turn, river, showdown</li>
+            <li>Goal: win the pot by best 5‑card hand or by making the opponent fold</li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-label="Accessibility">
+          <h2 class="panel__title">Accessibility</h2>
+          <div class="panel__row">
+            <label class="toggle">
+              <input id="toggleHighContrast" type="checkbox" />
+              <span>High contrast</span>
+            </label>
+          </div>
+          <div class="panel__row">
+            <label class="toggle">
+              <input id="toggleReduceMotion" type="checkbox" />
+              <span>Reduce motion</span>
+            </label>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="app-footer" role="contentinfo">
+      <span>Theme: indigo + gold, washi textures, sumi motifs.</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span>Local-only demo, no network calls required.</span>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

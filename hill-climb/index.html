@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Hill Climb — Indian Arcade</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;700&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hdr">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true"></div>
+        <div>
+          <div class="brand__title">Hill Climb</div>
+          <div class="brand__sub">Indian arcade · endless terrain · fuel</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Games">
+        <a class="nav__link" href="../hub/">Hub</a>
+        <a class="nav__link" href="../">Poker</a>
+        <a class="nav__link" href="../ludo/">Ludo</a>
+        <a class="nav__link" href="../snake-ladders/">Snake &amp; Ladders</a>
+        <a class="nav__link" href="../tetris/">Tetris</a>
+        <a class="nav__link" href="../chess/">Chess</a>
+        <a class="nav__link" href="../checkers/">Checkers</a>
+        <a class="nav__link nav__link--active" href="./">Hill Climb</a>
+      </nav>
+    </header>
+
+    <main class="app" role="main">
+      <section class="scene" aria-label="Hill climb scene">
+        <canvas id="scene" width="1200" height="700" aria-label="Hill climb canvas"></canvas>
+        <div class="scene__hud" aria-label="HUD">
+          <div class="hud">
+            <div class="hud__item"><span class="k">Distance</span><span class="v" id="dist">0</span></div>
+            <div class="hud__item"><span class="k">Score</span><span class="v" id="score">0</span></div>
+            <div class="hud__item hud__fuel">
+              <span class="k">Fuel</span>
+              <div class="fuel" aria-label="Fuel">
+                <div class="fuel__bar" id="fuelBar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scene__hint" id="hint" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="side" aria-label="Controls">
+        <section class="panel" aria-label="Game">
+          <div class="panel__title">Game</div>
+          <div class="btns">
+            <button id="btnStart" class="btn btn--primary" type="button">Start / Restart</button>
+            <button id="btnPause" class="btn btn--ghost" type="button">Pause</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Controls">
+          <div class="panel__title">Controls</div>
+          <ul class="list">
+            <li><b>→</b> accelerate</li>
+            <li><b>←</b> brake / reverse</li>
+            <li>Keep the car balanced; don’t flip!</li>
+            <li>Collect fuel pots to continue.</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
+
