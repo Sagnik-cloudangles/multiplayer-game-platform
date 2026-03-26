@@ -15,7 +15,7 @@ export function AuthPage() {
 
   React.useEffect(() => {
     if (auth.isAuthenticated) {
-      nav("/", { replace: true });
+      nav("/play", { replace: true });
     }
   }, [auth.isAuthenticated, nav]);
 
@@ -39,7 +39,7 @@ export function AuthPage() {
     if (json?.token && json?.user?.id && json?.user?.email) {
       auth.login(json.token, { id: json.user.id, name: json.user.name ?? "Player", email: json.user.email });
       const from = (loc.state as any)?.from as string | undefined;
-      nav(from || "/", { replace: true });
+      nav(from || "/play", { replace: true });
       return;
     }
 

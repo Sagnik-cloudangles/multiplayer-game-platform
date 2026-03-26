@@ -1,5 +1,6 @@
 import React from "react";
 import { Link, Route, Routes } from "react-router-dom";
+import { LandingPage } from "./pages/LandingPage";
 import { HomePage } from "./pages/HomePage";
 import { LobbyPage } from "./pages/LobbyPage";
 import { LeaderboardPage } from "./pages/LeaderboardPage";
@@ -23,6 +24,7 @@ export function App() {
           <Link to="/">Home</Link>
           <Link to="/leaderboard">Leaderboard</Link>
           <Link to="/auth">Account</Link>
+          <Link to="/play">Play</Link>
           {auth.isAuthenticated ? (
             <button className="ghost" onClick={auth.logout} style={{ padding: "6px 10px" }}>
               Logout
@@ -32,8 +34,9 @@ export function App() {
       </header>
 
       <Routes>
+        <Route path="/" element={<LandingPage />} />
         <Route
-          path="/"
+          path="/play"
           element={
             <ProtectedRoute>
               <HomePage />
