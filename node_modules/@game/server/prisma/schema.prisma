@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum LobbyStatus {
+  OPEN
+  IN_GAME
+  CLOSED
+}
+
+enum MemberRole {
+  PLAYER
+  SPECTATOR
+}
+
+enum GameId {
+  chess
+  checkers
+  ludo
+  snake
+  tetris
+  poker
+}
+
+model User {
+  id        String   @id
+  email     String?  @unique
+  name      String
+  passwordHash String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sessions  AuthSession[]
+  lobbyMembers LobbyMember[]
+  chatMessages ChatMessage[]
+  ownedLobbies Lobby[] @relation("LobbyOwner")
+  ratings     Rating[]
+}
+
+model AuthSession {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  @@index([userId, expiresAt])
+}
+
+model Lobby {
+  id        String      @id
+  code      String      @unique
+  ownerUserId String
+  owner     User?       @relation("LobbyOwner", fields: [ownerUserId], references: [id])
+  status    LobbyStatus @default(OPEN)
+  gameId    GameId?
+  activePlayerUserIds String[] @default([])
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  members   LobbyMember[]
+  gameSessions GameSession[]
+  chatMessages ChatMessage[]
+}
+
+model LobbyMember {
+  id        String   @id @default(uuid())
+  lobbyId   String
+  lobby     Lobby    @relation(fields: [lobbyId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  role      MemberRole
+  ready     Boolean  @default(false)
+  joinedAt  DateTime @default(now())
+
+  @@unique([lobbyId, userId])
+}
+
+model GameSession {
+  id        String   @id
+  lobbyId   String
+  lobby     Lobby    @relation(fields: [lobbyId], references: [id])
+  gameId    GameId
+  createdAt DateTime @default(now())
+  endedAt   DateTime?
+  result    Json?
+  events    GameEvent[]
+}
+
+model Rating {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  gameId    GameId
+  mu        Float    @default(25)
+  sigma     Float    @default(8.333)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, gameId])
+  @@index([gameId, mu])
+}
+
+model GameEvent {
+  id        String   @id @default(uuid())
+  sessionId String
+  session   GameSession @relation(fields: [sessionId], references: [id])
+  serverSeq Int
+  ts        DateTime @default(now())
+  type      String
+  payload   Json
+
+  @@index([sessionId, serverSeq])
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  lobbyId   String
+  lobby     Lobby    @relation(fields: [lobbyId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  ts        DateTime @default(now())
+  text      String
+
+  @@index([lobbyId, ts])
+}
